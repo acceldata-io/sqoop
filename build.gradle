@@ -206,7 +206,9 @@ dependencies {
     common group: 'commons-net', name: 'commons-net', version: commonsnetVersion
     common group: 'log4j', name: 'log4j', version: log4jVersion
     common group: 'org.postgresql', name: 'postgresql', version: postgresqlVersion
-    common group: 'org.apache.parquet', name: 'parquet-hadoop-bundle', version: parquetVersion
+    common(group: 'org.apache.parquet', name: 'parquet-hadoop-bundle', version: parquetVersion) {
+        exclude group: 'org.xerial.snappy', module: 'snappy-java'
+    }
 
     testCompile group: 'com.h2database', name: 'h2', version: h2Version
     testCompile group: 'org.apache.hbase', name: 'hbase-server', version: hbaseVersion, classifier: 'tests'
